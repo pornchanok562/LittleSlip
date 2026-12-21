@@ -1,16 +1,25 @@
 # LittleSlip
 
+🧾 **Live demo:** [littleslip.fayristt.workers.dev](https://littleslip.fayristt.workers.dev)
+
 A memory receipt booth web app (`index.html`) — no sign-up and no database. Receipts are compressed and shared directly inside the link, and an optional tiny Cloudflare API can turn that long link into a short one (`/#r=abc1234`).
+
+## Try it
+
+Open **https://littleslip.fayristt.workers.dev**, build your own memory receipt, press `สร้างลิงก์ส่งให้เพื่อน` and then `ย่อลิงก์` to get a short link you can send to a friend.
 
 ## Screenshots
 
 ### Overview & Live Preview
+
 ![LittleSlip Overview](Screenshot/Overview.png)
 
 ### Memory Items & Secret Messages
+
 ![LittleSlip Details](Screenshot/Details.png)
 
 ### Receipt Preview & Share Link
+
 ![LittleSlip Preview](Screenshot/Preview.png)
 
 ## Features
@@ -41,6 +50,7 @@ Because LittleSlip runs with no backend, receipt data is packed into the URL has
 
 ## Getting Started & Deployment
 
+- **Live site:** https://littleslip.fayristt.workers.dev
 - **Run locally (no shortener):** Open [index.html](index.html) directly in your browser.
 - **Run locally (with shortener):** `npx wrangler dev`
 - **Deploy on Cloudflare (recommended):** the repo is a Cloudflare Worker with static assets (`worker.js` + `wrangler.jsonc`).
