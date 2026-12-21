@@ -3100,22 +3100,51 @@
         });
       }
 
+      // ว่าง = API อยู่โดเมนเดียวกับหน้าเว็บ (Cloudflare Pages)
+      // ถ้าวางหน้าเว็บที่อื่น ให้ใส่ URL ของ API เช่น 'https://littleslip.pages.dev'
+      const API_BASE = '';
+
+      async function shortenWithOwnApi(payload) {
+        const res = await fetch(`${API_BASE}/api/save`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain' },
+          body: payload
+        });
+        if (!res.ok) throw new Error(`api_${res.status}`);
+        const data = await res.json();
+        if (!data || !data.id) throw new Error('api_no_id');
+        return `${window.location.origin}${window.location.pathname}#r=${data.id}`;
+      }
+
       async function shortenShareUrl() {
         await updateShareBox();
         const longUrl = shareUrlOutput.value;
-        if (!/^https?:\/\//i.test(longUrl) || /^https?:\/\/(localhost|127\.0\.0\.1|\[\:\:1\])/i.test(longUrl)) {
-          showToast('ย่อลิงก์ได้เมื่อเปิดผ่านโดเมนจริง (เช่น GitHub Pages)');
-          return;
-        }
-        if (longUrl.length > 4500) {
-          showToast('ลิงก์ยาวเกินไปสำหรับบริการย่อลิงก์ ลองเปลี่ยนเป็นโหมดสัญลักษณ์หรือ URL รูป');
+        if (!/^https?:\/\//i.test(longUrl)) {
+          showToast('ย่อลิงก์ได้เมื่อเปิดผ่านเว็บจริง (ไม่ใช่เปิดไฟล์ตรงๆ)');
           return;
         }
         const origLabel = btnShortenLink.textContent;
         btnShortenLink.disabled = true;
         btnShortenLink.textContent = 'กำลังย่อ...';
         try {
-          const shortUrl = await shortenWithIsGd(longUrl);
+          let shortUrl = '';
+          const hashIdx = longUrl.indexOf('#s=');
+          // 1) ระบบย่อลิงก์ของเราเอง (รองรับรูปอัปโหลด)
+          if (hashIdx !== -1) {
+            try {
+              shortUrl = await shortenWithOwnApi(longUrl.slice(hashIdx + 3));
+            } catch (apiErr) {
+              console.warn('Own shortener failed, falling back to is.gd:', apiErr);
+            }
+          }
+          // 2) สำรอง: is.gd (ใช้ได้เฉพาะลิงก์ที่ไม่ยาวเกิน และไม่ใช่ localhost)
+          if (!shortUrl) {
+            if (/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])/i.test(longUrl)) {
+              throw new Error('local_no_api');
+            }
+            if (longUrl.length > 4500) throw new Error('too long');
+            shortUrl = await shortenWithIsGd(longUrl);
+          }
           shareUrlOutput.value = shortUrl;
           shareSizeBadge.textContent = `${shortUrl.length} ตัวอักษร`;
           shareSizeBadge.classList.remove('warn');
@@ -3123,9 +3152,11 @@
           showToast('ย่อและคัดลอกลิงก์เรียบร้อย!');
         } catch (err) {
           console.warn('URL shorten failed:', err);
-          const msg = String(err && err.message || '');
-          if (msg.toLowerCase().includes('too long')) {
+          const msg = String(err && err.message || '').toLowerCase();
+          if (msg.includes('too long')) {
             showToast('ลิงก์ยาวเกินไป ลองใช้โหมดสัญลักษณ์หรือ URL รูปแทน');
+          } else if (msg.includes('local_no_api')) {
+            showToast('ย่อลิงก์ไม่ได้ในเครื่องนี้ (ต้องรันผ่าน wrangler pages dev หรือ deploy ก่อน)');
           } else {
             showToast('ย่อลิงก์ไม่สำเร็จในขณะนี้ ใช้ลิงก์แบบบีบอัดด้านซ้ายได้เลย');
           }
@@ -3537,6 +3568,26 @@
           } catch (e) {
             console.error('Invalid #s hash:', e);
             showToast('ลิงก์ไม่ถูกต้อง กำลังเปิดหน้าสร้างใบเสร็จ');
+          }
+        } else if (hash.startsWith('#r=')) {
+          const id = hash.slice(3);
+          try {
+            if (!/^[A-Za-z0-9]{6,12}$/.test(id)) throw new Error('bad id');
+            const res = await fetch(`${API_BASE}/api/r/${id}`);
+            if (res.status === 404) {
+              showToast('ลิงก์นี้หมดอายุหรือไม่มีอยู่แล้ว กำลังเปิดหน้าสร้างใบเสร็จ');
+              viewerView.classList.add('hidden');
+              creatorView.classList.remove('hidden');
+              return;
+            }
+            if (!res.ok) throw new Error(`api_${res.status}`);
+            const decoded = await decodeCompactHashToState((await res.text()).trim());
+            isPreviewFromCreator = false;
+            openViewerMode(decoded);
+            return;
+          } catch (e) {
+            console.error('Invalid #r link:', e);
+            showToast('เปิดลิงก์ไม่สำเร็จ ลองใหม่อีกครั้ง');
           }
         } else if (hash.startsWith('#data=')) {
           try {
