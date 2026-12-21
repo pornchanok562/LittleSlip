@@ -1,0 +1,9 @@
+# ไฟล์ที่ไม่ต้องเผยแพร่เป็นหน้าเว็บ
+wrangler.jsonc
+worker.js
+.assetsignore
+README.md
+Screenshot
+node_modules
+.wrangler
+.git
