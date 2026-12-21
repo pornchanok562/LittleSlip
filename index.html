@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>little moments booth — ตู้ปริ้นใบเสร็จความทรงจำ</title>
+  <title>Little Slip — ตู้ปริ้นใบเสร็จความทรงจำ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232B1E17'/%3E%3Cpath d='M18 12h28v40l-4.67-3.5L36.67 52 32 48.5 27.33 52l-4.66-3.5L18 52V12z' fill='%23FAF9F5'/%3E%3Crect x='24' y='20' width='16' height='3.5' rx='1.75' fill='%23D9A760'/%3E%3Crect x='24' y='28' width='16' height='3' rx='1.5' fill='%238C735B'/%3E%3Crect x='24' y='35' width='12' height='3' rx='1.5' fill='%238C735B'/%3E%3Crect x='24' y='42' width='16' height='2.5' rx='1.25' fill='%23D0C6B8'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -1903,7 +1904,7 @@
   <main id="creator-view">
     <header class="creator-header">
       <div>
-        <h1 class="brand-title">little moments booth</h1>
+        <h1 class="brand-title">Little Slip</h1>
         <p class="brand-sub">สร้างใบเสร็จความทรงจำ ส่งให้เพื่อนทีละคน</p>
       </div>
       <div class="header-note">ไม่ต้องสมัคร ไม่เก็บข้อมูล ทุกอย่างอยู่ในลิงก์</div>
@@ -1921,7 +1922,7 @@
           <div class="field-row-3">
             <div class="field-group">
               <label class="field-label" for="inp-title">ชื่อบนป้ายไฟ</label>
-              <input id="inp-title" class="text-input mono" type="text" value="little moments" maxlength="36">
+              <input id="inp-title" class="text-input mono" type="text" value="little Slip" maxlength="36">
             </div>
             <div class="field-group">
               <label class="field-label" for="inp-to">ถึง (To)</label>
@@ -2121,7 +2122,7 @@
       <!-- Glowing Lightbox -->
       <div class="booth-lightbox">
         <div class="lightbox-title-row">
-          <div id="view-lightbox-title" class="lightbox-title">little moments</div>
+          <div id="view-lightbox-title" class="lightbox-title">little Slip</div>
           <span id="view-lightbox-short-year" class="lightbox-year-inline">'27</span>
         </div>
         <div id="view-lightbox-year" class="lightbox-year-sub">·  2027  ·</div>
@@ -2292,7 +2293,7 @@
       const SYMBOLS = ['🎆', '☕', '🍜', '🌙', '📷', '🎵', '🐾', '🎂', '🌿', '💌', '🎀', '✨'];
 
       const state = {
-        title: 'little moments',
+        title: 'little Slip',
         to: 'มายด์',
         from: 'ปุณ',
         no: 'NO. 01127',
@@ -2420,7 +2421,7 @@
         const json = new TextDecoder().decode(bytes);
         const c = JSON.parse(json);
         return {
-          title: c.t || 'little moments',
+          title: c.t || 'little Slip',
           to: c.to || 'เพื่อนรัก',
           from: c.fr || 'ฉันเอง',
           no: c.no || 'NO. 01127',
@@ -2923,7 +2924,7 @@
         const shortYear = `'${String(targetYear).slice(-2)}`;
 
         $('view-top-to').textContent = data.to || 'คุณ';
-        $('view-lightbox-title').textContent = data.title || 'little moments';
+        $('view-lightbox-title').textContent = data.title || 'little Slip';
         $('view-lightbox-year').textContent = `·  ${targetYear}  ·`;
         $('view-lightbox-short-year').textContent = shortYear;
 
