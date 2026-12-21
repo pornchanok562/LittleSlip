@@ -1,0 +1,3318 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>little moments booth — ตู้ปริ้นใบเสร็จความทรงจำ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <style>
+    :root {
+      --bg-warm: #F4F1EA;
+      --bg-viewer: #F6F3EC;
+      --card-bg: #FCFBF8;
+      --card-border: #EAE4DA;
+      --input-bg: #FFFFFF;
+      --input-border: #E5DFD5;
+      --input-focus: #8C735B;
+      --walnut: #3B2A20;
+      --walnut-dark: #2B1E17;
+      --walnut-mid: #4D382B;
+      --text-main: #2B1E17;
+      --text-muted: #84776B;
+      --text-soft: #A39689;
+      --gold-pill: #F5E2BD;
+      --gold-pill-hover: #F9E9CA;
+      --paper: #FAF9F5;
+      --paper-ink: #241D18;
+      --paper-muted: #786F66;
+      --preview-stage: #EAE4D8;
+      --badge-green-bg: #E5F1E6;
+      --badge-green-text: #2F6E3D;
+      --font-sans: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --font-script: 'Caveat', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-warm);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       CREATOR MODE
+       ========================================================================= */
+    #creator-view {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .creator-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-family: var(--font-script);
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--walnut-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--walnut-dark);
+      margin-top: 4px;
+    }
+
+    .header-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding-bottom: 4px;
+    }
+
+    .creator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.58fr) minmax(300px, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .creator-grid {
+        grid-template-columns: 1fr;
+      }
+      #creator-view {
+        padding: 20px 14px 48px;
+      }
+    }
+
+    .form-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 10px rgba(59, 42, 32, 0.025);
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--walnut);
+      color: #FFFDF8;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--walnut-dark);
+    }
+
+    .card-optional {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .field-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field-row-2-left {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .field-row-3, .field-row-2, .field-row-2-left {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .text-input, .textarea-input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input.mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .text-input:focus, .textarea-input:focus {
+      outline: none;
+      border-color: var(--input-focus);
+      box-shadow: 0 0 0 3px rgba(140, 115, 91, 0.12);
+    }
+
+    .textarea-input {
+      resize: vertical;
+      min-height: 76px;
+      line-height: 1.55;
+    }
+
+    /* Photo Section */
+    .photo-tabs {
+      display: inline-flex;
+      background: #EFEBE2;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .photo-tab {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .photo-tab.active {
+      background: #FFFFFF;
+      color: var(--walnut-dark);
+      box-shadow: 0 1px 4px rgba(59, 42, 32, 0.08);
+    }
+
+    .photo-upload-layout {
+      display: grid;
+      grid-template-columns: 124px minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 520px) {
+      .photo-upload-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .thermal-thumb-box {
+      width: 124px;
+      height: 112px;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid #DFD9CE;
+      background: #EFECE6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .thermal-pattern {
+      background-color: #ECEAE4;
+      background-image: repeating-radial-gradient(
+        circle at 40% 35%,
+        rgba(60, 52, 46, 0.13) 0px,
+        rgba(60, 52, 46, 0.13) 1px,
+        transparent 1px,
+        transparent 3.6px
+      );
+    }
+
+    .thermal-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.22);
+      display: block;
+    }
+
+    .thermal-thumb-label {
+      font-size: 11px;
+      color: #6B625A;
+      background: rgba(244, 241, 234, 0.72);
+      padding: 2px 7px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .thumb-clear-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(43, 30, 23, 0.75);
+      color: #fff;
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dropzone {
+      border: 1.5px dashed #D8CFC2;
+      border-radius: 12px;
+      background: #FAF8F4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      min-height: 112px;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--walnut);
+      background: #F4EFE6;
+    }
+
+    .dropzone-icon {
+      width: 24px;
+      height: 24px;
+      color: var(--walnut-dark);
+      margin-bottom: 6px;
+    }
+
+    .dropzone-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--walnut-dark);
+    }
+
+    .dropzone-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .symbol-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 8px;
+    }
+
+    .symbol-btn {
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--input-border);
+      background: #FFFFFF;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+
+    .symbol-btn:hover {
+      border-color: var(--walnut);
+      transform: translateY(-1px);
+    }
+
+    .symbol-btn.active {
+      background: var(--walnut);
+      border-color: var(--walnut);
+      color: #FFFDF8;
+    }
+
+    /* Memory Items List */
+    .items-header-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1.45fr) minmax(0, 1fr) 36px;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .memory-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .memory-item-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1.45fr) minmax(0, 1fr) 36px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .item-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .remove-item-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--input-border);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .remove-item-btn:hover {
+      border-color: #C75D4C;
+      color: #C75D4C;
+      background: #FFF6F4;
+    }
+
+    .items-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .add-item-btn {
+      border: 1.5px dashed #D5CBBF;
+      background: transparent;
+      color: var(--walnut-dark);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .add-item-btn:hover {
+      border-color: var(--walnut);
+      background: #F4EFE7;
+    }
+
+    .quick-insert-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .quick-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .quick-chip {
+      border: 1px solid var(--input-border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .quick-chip:hover {
+      border-color: var(--walnut);
+      background: #F7F2EA;
+    }
+
+    /* Right Column: Live Preview & Share */
+    .preview-column {
+      position: sticky;
+      top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .preview-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2px;
+    }
+
+    .preview-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .preview-viewer-link {
+      background: none;
+      border: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--walnut-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .preview-viewer-link:hover {
+      color: #6B4D3A;
+    }
+
+    .preview-stage {
+      background: var(--preview-stage);
+      border-radius: 18px;
+      padding: 24px 20px 28px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Mini Live Preview Receipt */
+    .mini-receipt {
+      width: 244px;
+      background: var(--paper);
+      color: var(--paper-ink);
+      padding: 18px 16px 22px;
+      position: relative;
+      box-shadow: 0 12px 26px rgba(59, 42, 32, 0.14), 0 2px 6px rgba(59, 42, 32, 0.08);
+    }
+
+    .mini-receipt::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 6px;
+      background:
+        linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0 / 8px 6px repeat-x,
+        linear-gradient(225deg, var(--paper) 50%, transparent 50%) 0 0 / 8px 6px repeat-x;
+    }
+
+    .mini-script {
+      font-family: var(--font-script);
+      font-size: 26px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+
+    .mini-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--paper-muted);
+      margin-bottom: 10px;
+    }
+
+    .mini-photo-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 2px;
+    }
+
+    .mini-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.22);
+    }
+
+    .mini-symbol-box {
+      width: 100%;
+      height: 100%;
+      border: 1px dashed #CBC5BA;
+      background: #F3F1EB;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .mini-symbol-glyph {
+      font-size: 38px;
+      filter: grayscale(100%) contrast(1.3);
+      line-height: 1;
+    }
+
+    .mini-to-from {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--paper-muted);
+      margin-bottom: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-divider {
+      border: none;
+      border-top: 1px dashed #CBC5BA;
+      margin: 7px 0;
+    }
+
+    .mini-items {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 9.5px;
+    }
+
+    .mini-item-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      align-items: baseline;
+    }
+
+    .mini-item-left {
+      display: flex;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .mini-item-idx {
+      font-family: var(--font-mono);
+      color: var(--paper-muted);
+      flex-shrink: 0;
+    }
+
+    .mini-item-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-item-price {
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+      font-size: 9px;
+    }
+
+    .mini-total {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mini-scratch-bar {
+      height: 30px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #CBCBC8,
+        #CBCBC8 5px,
+        #C1C1BE 5px,
+        #C1C1BE 10px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      color: #5E5E5C;
+      margin-bottom: 10px;
+    }
+
+    .mini-barcode {
+      height: 26px;
+      width: 84%;
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .primary-cta {
+      width: 100%;
+      background: var(--walnut);
+      color: #FFFDF8;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+      box-shadow: 0 6px 16px rgba(59, 42, 32, 0.16);
+    }
+
+    .primary-cta:hover {
+      background: var(--walnut-dark);
+      transform: translateY(-1px);
+    }
+
+    .primary-cta:active {
+      transform: translateY(0);
+    }
+
+    .share-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .share-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .share-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--walnut-dark);
+    }
+
+    .size-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--badge-green-bg);
+      color: var(--badge-green-text);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .size-badge.warn {
+      background: #FDF1DF;
+      color: #9A5B13;
+    }
+
+    .share-link-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .share-url-input {
+      flex: 1;
+      min-width: 0;
+      background: #F6F3EC;
+      border: 1px solid var(--input-border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-main);
+    }
+
+    .copy-btn {
+      border: 1px solid var(--input-border);
+      background: #FFFFFF;
+      color: var(--walnut-dark);
+      border-radius: 9px;
+      padding: 0 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--walnut);
+      background: #FAF6F0;
+    }
+
+    .copy-btn.copied {
+      background: var(--walnut);
+      border-color: var(--walnut);
+      color: #FFFDF8;
+    }
+
+    .share-helper {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 9px;
+      line-height: 1.45;
+    }
+
+    /* =========================================================================
+       VIEWER MODE (WARM CAFE RECEIPT BOOTH)
+       ========================================================================= */
+    #viewer-view {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 28%, #FFFBF2 0%, #F5F2EB 55%, #EEE9DF 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 64px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .viewer-topbar {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .viewer-top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-to-creator-btn {
+      border: 1px solid #DDD5C9;
+      background: rgba(255, 253, 248, 0.85);
+      color: var(--walnut-dark);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .back-to-creator-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--walnut);
+    }
+
+    .viewer-for-label {
+      font-size: 13px;
+      color: #6B5E52;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .viewer-for-label .mono-for {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+    }
+
+    .sound-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #DDD5C9;
+      background: rgba(255, 253, 249, 0.92);
+      color: var(--walnut-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(59, 42, 32, 0.06);
+      transition: all 0.15s ease;
+    }
+
+    .sound-btn:hover {
+      border-color: var(--walnut);
+      transform: scale(1.03);
+    }
+
+    .sound-btn.muted {
+      color: #A59A8E;
+    }
+
+    .viewer-intro-note {
+      font-size: 14.5px;
+      color: #6D6054;
+      margin-bottom: 22px;
+      text-align: center;
+      transition: opacity 0.35s ease, max-height 0.4s ease, margin 0.4s ease;
+      max-height: 40px;
+      overflow: hidden;
+    }
+
+    #viewer-view.is-printed .viewer-intro-note,
+    #viewer-view.is-printing .viewer-intro-note {
+      opacity: 0;
+      max-height: 0;
+      margin-bottom: 0;
+    }
+
+    /* Booth Assembly */
+    .booth-wrapper {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Glowing Lightbox */
+    .booth-lightbox {
+      width: 288px;
+      background: linear-gradient(180deg, #FFFDF8 0%, #FAF5E8 75%, #F2EBDC 100%);
+      border-radius: 6px 6px 2px 2px;
+      padding: 20px 18px 16px;
+      text-align: center;
+      position: relative;
+      z-index: 4;
+      box-shadow:
+        0 0 38px 10px rgba(255, 238, 198, 0.78),
+        0 0 14px 2px rgba(255, 246, 224, 0.9),
+        inset 0 -3px 8px rgba(196, 178, 148, 0.25);
+      transition: padding 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #viewer-view.is-printing .booth-lightbox,
+    #viewer-view.is-printed .booth-lightbox {
+      padding: 14px 18px 12px;
+    }
+
+    .lightbox-title-row {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .lightbox-title {
+      font-family: var(--font-script);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--walnut-dark);
+      transition: font-size 0.4s ease;
+    }
+
+    #viewer-view.is-printing .lightbox-title,
+    #viewer-view.is-printed .lightbox-title {
+      font-size: 34px;
+    }
+
+    .lightbox-year-inline {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #8A7B6D;
+      display: none;
+    }
+
+    #viewer-view.is-printing .lightbox-year-inline,
+    #viewer-view.is-printed .lightbox-year-inline {
+      display: inline;
+    }
+
+    .lightbox-year-sub {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.28em;
+      color: #827364;
+      margin-top: 8px;
+      transition: all 0.35s ease;
+      max-height: 24px;
+      overflow: hidden;
+    }
+
+    #viewer-view.is-printing .lightbox-year-sub,
+    #viewer-view.is-printed .lightbox-year-sub {
+      opacity: 0;
+      max-height: 0;
+      margin-top: 0;
+    }
+
+    /* Walnut Wooden Cabinet */
+    .booth-cabinet {
+      width: 274px;
+      background-color: #3A291F;
+      background-image:
+        linear-gradient(180deg, rgba(255, 245, 224, 0.14) 0%, rgba(255, 245, 224, 0) 24px),
+        repeating-linear-gradient(
+          92deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 2px,
+          transparent 2px,
+          transparent 9px
+        ),
+        repeating-linear-gradient(
+          88deg,
+          rgba(0, 0, 0, 0.08) 0px,
+          rgba(0, 0, 0, 0.08) 3px,
+          transparent 3px,
+          transparent 15px
+        );
+      border-radius: 0 0 10px 10px;
+      padding: 18px 18px 16px;
+      position: relative;
+      z-index: 3;
+      box-shadow:
+        0 20px 38px rgba(43, 30, 23, 0.24),
+        inset 0 2px 3px rgba(0, 0, 0, 0.28);
+      transition: padding 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.4s ease;
+    }
+
+    #viewer-view.is-printing .booth-cabinet,
+    #viewer-view.is-printed .booth-cabinet {
+      width: 288px;
+      padding: 14px 16px 12px;
+      border-radius: 0 0 4px 4px;
+      box-shadow: 0 10px 24px rgba(43, 30, 23, 0.2);
+    }
+
+    /* Rubber cabinet feet (visible in ready state) */
+    .booth-feet {
+      position: absolute;
+      bottom: -4px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .booth-foot {
+      width: 14px;
+      height: 5px;
+      background: #1C1410;
+      border-radius: 0 0 3px 3px;
+    }
+
+    #viewer-view.is-printing .booth-feet,
+    #viewer-view.is-printed .booth-feet {
+      opacity: 0;
+    }
+
+    /* Black Touchscreen */
+    .booth-screen {
+      background: radial-gradient(circle at 50% 42%, #231C16 0%, #15110E 70%, #0E0B09 100%);
+      border: 4px solid #261D17;
+      border-radius: 7px;
+      box-shadow:
+        inset 0 2px 12px rgba(0, 0, 0, 0.75),
+        0 1px 0 rgba(255, 255, 255, 0.05);
+      min-height: 294px;
+      padding: 28px 18px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: min-height 0.5s cubic-bezier(0.22, 1, 0.36, 1), padding 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #viewer-view.is-printing .booth-screen,
+    #viewer-view.is-printed .booth-screen {
+      min-height: 92px;
+      padding: 18px 16px;
+      cursor: default;
+    }
+
+    .screen-ready-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    #viewer-view.is-printing .screen-ready-content,
+    #viewer-view.is-printed .screen-ready-content {
+      display: none;
+    }
+
+    .screen-welcome {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      color: #A49280;
+      margin-bottom: 12px;
+    }
+
+    .screen-greeting {
+      font-size: 25px;
+      font-weight: 700;
+      color: #FBF7F0;
+      line-height: 1.28;
+    }
+
+    .screen-recipient {
+      font-size: 24px;
+      font-weight: 700;
+      color: #FBF7F0;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .screen-from {
+      font-size: 12.5px;
+      color: #B4A495;
+      margin-bottom: 24px;
+    }
+
+    .tap-print-btn {
+      background: var(--gold-pill);
+      color: var(--walnut-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 12px 38px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      line-height: 1.3;
+      cursor: pointer;
+      box-shadow: 0 0 26px rgba(245, 226, 189, 0.42);
+      animation: softGlowPulse 2.4s ease-in-out infinite;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .tap-print-btn:hover {
+      background: var(--gold-pill-hover);
+      transform: scale(1.03);
+    }
+
+    .tap-print-btn:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes softGlowPulse {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(245, 226, 189, 0.35);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 32px rgba(245, 226, 189, 0.65);
+        transform: scale(1.025);
+      }
+    }
+
+    /* Compact Screen Status (Printing / Printed) */
+    .screen-status-content {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      gap: 12px;
+    }
+
+    #viewer-view.is-printing .screen-status-content,
+    #viewer-view.is-printed .screen-status-content {
+      display: flex;
+    }
+
+    .screen-status-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: #FBF7F0;
+      letter-spacing: 0.01em;
+    }
+
+    .screen-progress-track {
+      width: 72%;
+      height: 4px;
+      background: rgba(245, 226, 189, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .screen-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold-pill);
+      border-radius: 999px;
+      box-shadow: 0 0 10px rgba(245, 226, 189, 0.65);
+      transition: width 0.25s linear;
+    }
+
+    /* Dispenser Slot */
+    .booth-slot {
+      margin: 14px auto 0;
+      width: 212px;
+      height: 14px;
+      background: #0E0A08;
+      border-radius: 3px;
+      box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.06);
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      overflow: hidden;
+      transition: width 0.4s ease, margin-top 0.4s ease;
+    }
+
+    #viewer-view.is-printing .booth-slot,
+    #viewer-view.is-printed .booth-slot {
+      width: 266px;
+      height: 8px;
+      margin-top: 10px;
+      margin-bottom: -12px;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .slot-paper-peek {
+      width: 186px;
+      height: 7px;
+      background: linear-gradient(180deg, #E8E5DE 0%, #FAF9F5 100%);
+      border-radius: 1px 1px 0 0;
+      transition: opacity 0.2s ease;
+    }
+
+    #viewer-view.is-printing .slot-paper-peek,
+    #viewer-view.is-printed .slot-paper-peek {
+      opacity: 0;
+    }
+
+    /* Receipt Feed Container */
+    .receipt-chute {
+      width: 274px;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+      margin-top: -2px;
+      padding: 0 8px 24px;
+      display: none;
+    }
+
+    #viewer-view.is-printing .receipt-chute,
+    #viewer-view.is-printed .receipt-chute {
+      display: block;
+    }
+
+    /* Realistic top shadow under cabinet mouth */
+    .chute-mouth-shadow {
+      position: absolute;
+      top: 0;
+      left: 8px;
+      right: 8px;
+      height: 22px;
+      background: linear-gradient(180deg, rgba(28, 20, 15, 0.28) 0%, rgba(28, 20, 15, 0.08) 45%, transparent 100%);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .receipt-slider {
+      transform: translateY(-100%);
+      will-change: transform;
+    }
+
+    .receipt-slider.printing-anim {
+      animation: thermalFeed 3.2s cubic-bezier(0.22, 0.65, 0.35, 1) forwards;
+    }
+
+    .receipt-slider.printed-final {
+      transform: translateY(0%);
+    }
+
+    @keyframes thermalFeed {
+      0%   { transform: translateY(-100%); }
+      14%  { transform: translateY(-86%); }
+      20%  { transform: translateY(-83%); }
+      34%  { transform: translateY(-66%); }
+      41%  { transform: translateY(-62%); }
+      56%  { transform: translateY(-43%); }
+      63%  { transform: translateY(-38%); }
+      78%  { transform: translateY(-19%); }
+      85%  { transform: translateY(-14%); }
+      100% { transform: translateY(0%); }
+    }
+
+    /* Full Interactive Receipt Paper */
+    #receipt-paper {
+      width: 100%;
+      background: var(--paper);
+      color: var(--paper-ink);
+      padding: 24px 18px 26px;
+      position: relative;
+      box-shadow:
+        0 16px 32px rgba(43, 30, 23, 0.14),
+        0 2px 6px rgba(43, 30, 23, 0.07);
+    }
+
+    .receipt-jagged-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 8px;
+      background:
+        linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0 / 10px 8px repeat-x,
+        linear-gradient(225deg, var(--paper) 50%, transparent 50%) 0 0 / 10px 8px repeat-x;
+      filter: drop-shadow(0 4px 3px rgba(43, 30, 23, 0.08));
+    }
+
+    .rcpt-script-header {
+      font-family: var(--font-script);
+      font-size: 34px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.05;
+      color: var(--paper-ink);
+    }
+
+    .rcpt-year-stars {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-align: center;
+      color: var(--paper-muted);
+      margin-top: 4px;
+      margin-bottom: 14px;
+    }
+
+    .rcpt-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--paper-muted);
+      margin-bottom: 12px;
+    }
+
+    .rcpt-photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 14px;
+      overflow: hidden;
+      background: #ECEAE4;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rcpt-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.24);
+      display: block;
+    }
+
+    .rcpt-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #6B625A;
+    }
+
+    .rcpt-symbol-display {
+      width: 100%;
+      height: 100%;
+      border: 1px dashed #CBC5BA;
+      background: #F4F2EC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .rcpt-symbol-emoji {
+      font-size: 56px;
+      line-height: 1;
+      filter: grayscale(100%) contrast(1.25);
+    }
+
+    .rcpt-symbol-cap {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--paper-muted);
+    }
+
+    .rcpt-to-from {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      row-gap: 4px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .rcpt-tf-label {
+      font-family: var(--font-mono);
+      color: var(--paper-muted);
+      font-size: 11px;
+      align-self: center;
+    }
+
+    .rcpt-tf-val {
+      font-weight: 600;
+      color: var(--paper-ink);
+    }
+
+    .rcpt-divider {
+      border: none;
+      border-top: 1px dashed #C7C1B6;
+      margin: 12px 0;
+    }
+
+    .rcpt-table-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      color: var(--paper-muted);
+      margin-bottom: 10px;
+    }
+
+    .rcpt-table-head-left {
+      display: flex;
+      gap: 10px;
+    }
+
+    .rcpt-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rcpt-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+
+    .rcpt-item-left {
+      display: flex;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .rcpt-item-qty {
+      font-family: var(--font-mono);
+      color: var(--paper-muted);
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .rcpt-item-title {
+      color: var(--paper-ink);
+      word-break: break-word;
+    }
+
+    .rcpt-item-price {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--paper-ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rcpt-totals {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rcpt-total-line {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--paper-muted);
+    }
+
+    .rcpt-total-line.grand {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--paper-ink);
+      margin-top: 2px;
+    }
+
+    .rcpt-no-expiry {
+      text-align: right;
+      font-size: 10.5px;
+      color: var(--paper-muted);
+      margin-top: 2px;
+    }
+
+    .rcpt-closing-msg {
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--paper-ink);
+      white-space: pre-line;
+      margin: 16px 0 14px;
+      padding: 0 4px;
+    }
+
+    /* Scratch Card Section */
+    .rcpt-scratch-section {
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .rcpt-scratch-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--paper-muted);
+      margin-bottom: 8px;
+    }
+
+    .scratch-box {
+      position: relative;
+      width: 100%;
+      min-height: 68px;
+      border: 1px solid #DFDAD0;
+      border-radius: 7px;
+      background: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 14px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .scratch-secret-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--walnut-dark);
+      line-height: 1.45;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.45s ease;
+    }
+
+    #scratch-canvas:active {
+      cursor: grabbing;
+    }
+
+    #scratch-canvas.revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Barcode Easter Egg */
+    .rcpt-barcode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      margin-top: 16px;
+      padding: 8px 6px 2px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .rcpt-barcode-btn:hover {
+      background: rgba(59, 42, 32, 0.04);
+    }
+
+    .rcpt-barcode-btn:active {
+      transform: scale(0.98);
+    }
+
+    .rcpt-barcode-bars {
+      width: 88%;
+      height: 38px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .rcpt-barcode-num {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      color: var(--paper-muted);
+      margin-top: 5px;
+    }
+
+    .rcpt-barcode-hint {
+      font-size: 10px;
+      color: #9A8F84;
+      margin-top: 2px;
+    }
+
+    /* Bottom Viewer Helper / Action Controls */
+    .viewer-ready-footer {
+      margin-top: 38px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #827568;
+      line-height: 1.7;
+    }
+
+    #viewer-view.is-printing .viewer-ready-footer,
+    #viewer-view.is-printed .viewer-ready-footer {
+      display: none;
+    }
+
+    .viewer-actions {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      width: 100%;
+      max-width: 274px;
+      animation: fadeUpIn 0.45s ease forwards;
+    }
+
+    #viewer-view.is-printed .viewer-actions {
+      display: flex;
+    }
+
+    @keyframes fadeUpIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .save-png-btn {
+      width: 100%;
+      background: var(--walnut);
+      color: #FFFDF8;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(59, 42, 32, 0.16);
+      transition: all 0.15s ease;
+    }
+
+    .save-png-btn:hover {
+      background: var(--walnut-dark);
+      transform: translateY(-1px);
+    }
+
+    .save-png-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .viewer-sub-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .text-action-btn {
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .text-action-btn:hover {
+      color: var(--walnut-dark);
+    }
+
+    /* =========================================================================
+       SECRET COUPON MODAL (NATIVE DIALOG)
+       ========================================================================= */
+    dialog#coupon-dialog {
+      border: none;
+      background: transparent;
+      padding: 16px;
+      margin: auto;
+      max-width: 360px;
+      width: calc(100% - 24px);
+      overflow: visible;
+    }
+
+    dialog#coupon-dialog::backdrop {
+      background: rgba(68, 61, 55, 0.72);
+      backdrop-filter: blur(3px);
+    }
+
+    .coupon-modal-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      animation: couponPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes couponPop {
+      from { opacity: 0; transform: scale(0.9) rotate(-3deg) translateY(14px); }
+      to { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+    }
+
+    .coupon-ticket {
+      width: 100%;
+      background: #FDFBF5;
+      border-radius: 14px;
+      overflow: hidden;
+      transform: rotate(-1.6deg);
+      box-shadow: 0 22px 46px rgba(24, 17, 12, 0.35);
+      position: relative;
+    }
+
+    .coupon-header {
+      background: #36261D;
+      color: #EAE0D2;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+    }
+
+    .coupon-body {
+      padding: 26px 22px 24px;
+      text-align: center;
+    }
+
+    .coupon-script {
+      font-family: var(--font-script);
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--walnut-dark);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .coupon-from {
+      font-size: 12.5px;
+      color: #7D7064;
+      margin-bottom: 18px;
+    }
+
+    .coupon-message {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--walnut-dark);
+      line-height: 1.45;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .coupon-perforation {
+      position: relative;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+    }
+
+    .coupon-perforation::before,
+    .coupon-perforation::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(68, 61, 55, 0.72);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .coupon-perforation::before {
+      left: -8px;
+    }
+
+    .coupon-perforation::after {
+      right: -8px;
+    }
+
+    .coupon-dashed-line {
+      width: 100%;
+      border-top: 1.5px dotted #C6BCB0;
+    }
+
+    .coupon-footer {
+      padding: 12px 20px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #7D7064;
+    }
+
+    .coupon-footer-mono {
+      font-family: var(--font-mono);
+    }
+
+    .coupon-close-btn {
+      background: linear-gradient(180deg, #F3E7D4 0%, #E7D6BC 100%);
+      color: var(--walnut-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(24, 17, 12, 0.25);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .coupon-close-btn:hover {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--walnut-dark);
+      color: #FFFDF8;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       CREATOR MODE
+       ===================================================================== -->
+  <main id="creator-view">
+    <header class="creator-header">
+      <div>
+        <h1 class="brand-title">little moments booth</h1>
+        <p class="brand-sub">สร้างใบเสร็จความทรงจำ ส่งให้เพื่อนทีละคน</p>
+      </div>
+      <div class="header-note">ไม่ต้องสมัคร ไม่เก็บข้อมูล ทุกอย่างอยู่ในลิงก์</div>
+    </header>
+
+    <div class="creator-grid">
+      <!-- LEFT: FORM CARDS -->
+      <div class="form-column">
+        <!-- CARD 1: ตู้และชื่อ -->
+        <section class="form-card">
+          <div class="card-heading">
+            <span class="step-badge">1</span>
+            <h2 class="card-title">ตู้และชื่อ</h2>
+          </div>
+          <div class="field-row-3">
+            <div class="field-group">
+              <label class="field-label" for="inp-title">ชื่อบนป้ายไฟ</label>
+              <input id="inp-title" class="text-input mono" type="text" value="little moments" maxlength="36">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-to">ถึง (To)</label>
+              <input id="inp-to" class="text-input" type="text" value="มายด์" maxlength="32">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-from">จาก (From)</label>
+              <input id="inp-from" class="text-input" type="text" value="ปุณ" maxlength="32">
+            </div>
+          </div>
+          <div class="field-row-2-left">
+            <div class="field-group">
+              <label class="field-label" for="inp-no">เลขที่ใบเสร็จ</label>
+              <input id="inp-no" class="text-input mono" type="text" value="NO. 01127" maxlength="20">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-date">วันที่</label>
+              <input id="inp-date" class="text-input mono" type="text" value="2026.12.20" maxlength="20">
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD 2: รูปความทรงจำ -->
+        <section class="form-card">
+          <div class="card-heading">
+            <span class="step-badge">2</span>
+            <h2 class="card-title">รูปความทรงจำ</h2>
+            <span class="card-optional">ไม่ใส่ก็ได้</span>
+          </div>
+
+          <div class="photo-tabs" role="tablist">
+            <button type="button" class="photo-tab active" data-photo-mode="upload">อัปโหลดรูป</button>
+            <button type="button" class="photo-tab" data-photo-mode="url">ลิงก์รูป</button>
+            <button type="button" class="photo-tab" data-photo-mode="symbol">ใช้สัญลักษณ์แทน</button>
+          </div>
+
+          <!-- Upload panel -->
+          <div id="photo-panel-upload" class="photo-upload-layout">
+            <div id="upload-thumb-box" class="thermal-thumb-box thermal-pattern">
+              <span class="thermal-thumb-label">ตัวอย่างขาวดำ</span>
+            </div>
+            <label id="dropzone" class="dropzone" for="inp-file">
+              <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <div class="dropzone-title">ลากรูปมาวาง หรือกดเลือกไฟล์</div>
+              <div class="dropzone-sub">ย่อเหลือกว้าง 240px + ฟิลเตอร์ปริ้นความร้อนให้อัตโนมัติ</div>
+              <input id="inp-file" type="file" accept="image/*" class="hidden">
+            </label>
+          </div>
+
+          <!-- URL panel -->
+          <div id="photo-panel-url" class="photo-upload-layout hidden">
+            <div id="url-thumb-box" class="thermal-thumb-box thermal-pattern">
+              <span class="thermal-thumb-label">ตัวอย่างขาวดำ</span>
+            </div>
+            <div class="field-group" style="justify-content: center;">
+              <label class="field-label" for="inp-photo-url">วางลิงก์รูปภาพ (URL)</label>
+              <input id="inp-photo-url" class="text-input mono" type="url" placeholder="https://example.com/memory.jpg">
+              <span class="dropzone-sub" style="text-align: left;">ลิงก์จะสั้นกว่าการอัปโหลดรูป และแสดงเป็นภาพขาวดำสไตล์ Thermal Print</span>
+            </div>
+          </div>
+
+          <!-- Symbol panel -->
+          <div id="photo-panel-symbol" class="hidden">
+            <div id="symbol-grid" class="symbol-grid"></div>
+          </div>
+        </section>
+
+        <!-- CARD 3: รายการความทรงจำ -->
+        <section class="form-card">
+          <div class="card-heading">
+            <span class="step-badge">3</span>
+            <h2 class="card-title">รายการความทรงจำ</h2>
+          </div>
+
+          <div class="items-header-row">
+            <span></span>
+            <span>รายการ</span>
+            <span>ราคา / ระดับความสุข</span>
+            <span></span>
+          </div>
+
+          <div id="memory-items-list" class="memory-items-list"></div>
+
+          <div class="items-footer">
+            <button type="button" id="btn-add-item" class="add-item-btn">+ เพิ่มรายการ</button>
+            <div class="quick-insert-bar">
+              <span class="quick-label">แทรกเร็ว</span>
+              <button type="button" class="quick-chip" data-insert="★★★★★">★★★★★</button>
+              <button type="button" class="quick-chip" data-insert="(´∀｀)♡">(´∀｀)♡</button>
+              <button type="button" class="quick-chip" data-insert="٩(ˊᗜˋ*)و">٩(ˊᗜˋ*)و</button>
+              <button type="button" class="quick-chip" data-insert="(つ≧▽≦)つ">(つ≧▽≦)つ</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD 4: ข้อความ -->
+        <section class="form-card">
+          <div class="card-heading">
+            <span class="step-badge">4</span>
+            <h2 class="card-title">ข้อความ</h2>
+          </div>
+          <div class="field-group" style="margin-bottom: 12px;">
+            <label class="field-label" for="inp-closing">ข้อความสรุปท้ายใบเสร็จ</label>
+            <textarea id="inp-closing" class="textarea-input" maxlength="220">ขอบคุณที่อยู่ด้วยกันทั้งปีนะ ปีหน้าไปทะเลกันสักที!</textarea>
+          </div>
+          <div class="field-row-2">
+            <div class="field-group">
+              <label class="field-label" for="inp-scratch">ประโยคลับใต้แถบขูด</label>
+              <input id="inp-scratch" class="text-input" type="text" value="ปีหน้าก็ฝากตัวด้วยนะ เพื่อนรัก" maxlength="100">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-barcode">ข้อความลับหลังบาร์โค้ด</label>
+              <input id="inp-barcode" class="text-input" type="text" value="คูปองเลี้ยงชานมไข่มุก 1 แก้ว" maxlength="140">
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT: LIVE PREVIEW & SHARE -->
+      <aside class="preview-column">
+        <div class="preview-top-bar">
+          <span class="preview-tag">LIVE PREVIEW</span>
+          <button type="button" id="btn-preview-viewer" class="preview-viewer-link">ดูตัวอย่างแบบคนรับ →</button>
+        </div>
+
+        <div class="preview-stage">
+          <div class="mini-receipt">
+            <div class="mini-script">happy new year</div>
+            <div class="mini-meta">
+              <span id="prev-no">NO. 01127</span>
+              <span id="prev-date">2026.12.20</span>
+            </div>
+            <div id="prev-photo-wrap" class="mini-photo-wrap thermal-pattern"></div>
+            <div id="prev-to-from" class="mini-to-from">TO มายด์ · FROM ปุณ</div>
+            <hr class="mini-divider">
+            <div id="prev-items" class="mini-items"></div>
+            <div class="mini-total">
+              <span>TOTAL</span>
+              <span>PURE HAPPINESS</span>
+            </div>
+            <div class="mini-scratch-bar">SCRATCH</div>
+            <div id="prev-barcode" class="mini-barcode"></div>
+          </div>
+        </div>
+
+        <button type="button" id="btn-generate-link" class="primary-cta">สร้างลิงก์ส่งให้เพื่อน</button>
+
+        <div class="share-card">
+          <div class="share-card-top">
+            <span id="share-ready-title" class="share-title">ลิงก์ของ มายด์ พร้อมส่ง</span>
+            <span id="share-size-badge" class="size-badge">0.6 KB</span>
+          </div>
+          <div class="share-link-row">
+            <input id="share-url-output" class="share-url-input" type="text" readonly>
+            <button type="button" id="btn-copy-link" class="copy-btn">คัดลอก</button>
+          </div>
+          <p class="share-helper">ข้อมูลทั้งหมดถูกเข้ารหัสไว้ในลิงก์ ทำทีละคนได้เลย แก้ชื่อแล้วกดสร้างใหม่</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       VIEWER MODE
+       ===================================================================== -->
+  <section id="viewer-view" class="hidden">
+    <div class="viewer-topbar">
+      <div class="viewer-top-left">
+        <button type="button" id="btn-back-creator" class="back-to-creator-btn hidden">← กลับไปแก้ไข</button>
+        <div class="viewer-for-label">
+          <span class="mono-for">FOR</span>
+          <span>·</span>
+          <span id="view-top-to">มายด์</span>
+        </div>
+      </div>
+      <button type="button" id="btn-sound-toggle" class="sound-btn" aria-label="เปิด/ปิดเสียง" title="เปิด/ปิดเสียง">
+        <svg id="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="icon-sound-off" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+
+    <p class="viewer-intro-note">มีใบเสร็จความทรงจำรอคุณอยู่</p>
+
+    <div class="booth-wrapper">
+      <!-- Glowing Lightbox -->
+      <div class="booth-lightbox">
+        <div class="lightbox-title-row">
+          <div id="view-lightbox-title" class="lightbox-title">little moments</div>
+          <span id="view-lightbox-short-year" class="lightbox-year-inline">'27</span>
+        </div>
+        <div id="view-lightbox-year" class="lightbox-year-sub">·  2027  ·</div>
+      </div>
+
+      <!-- Walnut Cabinet -->
+      <div class="booth-cabinet">
+        <div id="booth-screen" class="booth-screen" role="button" tabindex="0" aria-label="แตะเพื่อปริ้นใบเสร็จ">
+          <!-- Ready state -->
+          <div class="screen-ready-content">
+            <div class="screen-welcome">WELCOME</div>
+            <div class="screen-greeting">สวัสดีปีใหม่</div>
+            <div id="view-screen-to" class="screen-recipient">มายด์</div>
+            <div id="view-screen-from" class="screen-from">จาก ปุณ · 1 ใบเสร็จ</div>
+            <button type="button" id="btn-tap-print" class="tap-print-btn">TAP TO<br>PRINT</button>
+          </div>
+          <!-- Printing / Printed status state -->
+          <div class="screen-status-content">
+            <div id="view-status-text" class="screen-status-text">กำลังปริ้นใบเสร็จ...</div>
+            <div class="screen-progress-track">
+              <div id="view-progress-fill" class="screen-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booth-slot">
+          <div class="slot-paper-peek"></div>
+        </div>
+
+        <div class="booth-feet">
+          <div class="booth-foot"></div>
+          <div class="booth-foot"></div>
+        </div>
+      </div>
+
+      <!-- Emerging Receipt Chute -->
+      <div class="receipt-chute">
+        <div class="chute-mouth-shadow"></div>
+        <div id="receipt-slider" class="receipt-slider">
+          <article id="receipt-paper">
+            <div class="rcpt-script-header">happy new year</div>
+            <div id="rcpt-year-stars" class="rcpt-year-stars">★  2027  ★</div>
+
+            <div class="rcpt-meta-row">
+              <span id="rcpt-no">NO. 01127</span>
+              <span id="rcpt-date">2026.12.20</span>
+            </div>
+
+            <div id="rcpt-photo-frame" class="rcpt-photo-frame thermal-pattern"></div>
+
+            <div class="rcpt-to-from">
+              <span class="rcpt-tf-label">TO</span>
+              <span id="rcpt-to" class="rcpt-tf-val">มายด์</span>
+              <span class="rcpt-tf-label">FROM</span>
+              <span id="rcpt-from" class="rcpt-tf-val">ปุณ</span>
+            </div>
+
+            <hr class="rcpt-divider">
+
+            <div class="rcpt-table-head">
+              <div class="rcpt-table-head-left">
+                <span>QTY</span>
+                <span>ITEM</span>
+              </div>
+              <span>PRICE</span>
+            </div>
+
+            <div id="rcpt-items-list" class="rcpt-items-list"></div>
+
+            <hr class="rcpt-divider">
+
+            <div class="rcpt-totals">
+              <div class="rcpt-total-line">
+                <span>TOTAL ITEMS</span>
+                <span id="rcpt-total-count">04</span>
+              </div>
+              <div class="rcpt-total-line grand">
+                <span>TOTAL</span>
+                <span>PURE HAPPINESS</span>
+              </div>
+              <div class="rcpt-no-expiry">*ไม่มีวันหมดอายุ</div>
+            </div>
+
+            <p id="rcpt-closing-msg" class="rcpt-closing-msg"></p>
+
+            <hr class="rcpt-divider">
+
+            <!-- Scratch Card -->
+            <div class="rcpt-scratch-section">
+              <div class="rcpt-scratch-label">SCRATCH HERE  ·  ขูดตรงนี้</div>
+              <div id="scratch-box" class="scratch-box">
+                <div id="rcpt-scratch-secret" class="scratch-secret-text">ปีหน้าก็ฝากตัวด้วยนะ เพื่อนรัก</div>
+                <canvas id="scratch-canvas" aria-label="พื้นที่ขูดดูข้อความลับ"></canvas>
+              </div>
+            </div>
+
+            <!-- Barcode Easter Egg -->
+            <button type="button" id="btn-barcode-secret" class="rcpt-barcode-btn" title="แตะบาร์โค้ดเพื่อเปิดข้อความลับ">
+              <div id="rcpt-barcode-bars" class="rcpt-barcode-bars"></div>
+              <div id="rcpt-barcode-num" class="rcpt-barcode-num">2027 01127 999</div>
+              <div class="rcpt-barcode-hint">แตะบาร์โค้ดเพื่อสแกน</div>
+            </button>
+
+            <div class="receipt-jagged-bottom" aria-hidden="true"></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Post-print actions -->
+      <div class="viewer-actions">
+        <button type="button" id="btn-save-png" class="save-png-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>บันทึกรูปใบเสร็จ (PNG)</span>
+        </button>
+        <div class="viewer-sub-actions">
+          <button type="button" id="btn-reprint" class="text-action-btn">ปริ้นอีกครั้ง</button>
+          <button type="button" id="btn-make-own" class="text-action-btn">สร้างใบเสร็จของตัวเอง</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="viewer-ready-footer">
+      <div>แตะหน้าจอตู้เพื่อปริ้นใบเสร็จ</div>
+      <div>เปิดเสียงไว้จะได้ยินเสียงเครื่องปริ้นนะ</div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECRET COUPON MODAL
+       ===================================================================== -->
+  <dialog id="coupon-dialog" closedby="any">
+    <div class="coupon-modal-stack">
+      <div class="coupon-ticket">
+        <div class="coupon-header">
+          <span>SECRET COUPON</span>
+          <span id="coupon-no">NO. 01127</span>
+        </div>
+        <div class="coupon-body">
+          <div class="coupon-script">you found it!</div>
+          <div id="coupon-from" class="coupon-from">ข้อความลับจาก ปุณ</div>
+          <div id="coupon-message" class="coupon-message">คูปองเลี้ยงชานมไข่มุก 1 แก้ว</div>
+        </div>
+        <div class="coupon-perforation">
+          <div class="coupon-dashed-line"></div>
+        </div>
+        <div class="coupon-footer">
+          <span id="coupon-expiry">ใช้ได้ถึง 31.01.2027</span>
+          <span class="coupon-footer-mono">1 / 1</span>
+        </div>
+      </div>
+      <button type="button" id="btn-close-coupon" class="coupon-close-btn">เก็บไว้ แล้วกลับไปที่ใบเสร็จ</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =====================================================================
+         STATE & DEFAULTS
+         ===================================================================== */
+      const SYMBOLS = ['🎆', '☕', '🍜', '🌙', '📷', '🎵', '🐾', '🎂', '🌿', '💌', '🎀', '✨'];
+
+      const state = {
+        title: 'little moments',
+        to: 'มายด์',
+        from: 'ปุณ',
+        no: 'NO. 01127',
+        date: '2026.12.20',
+        photoMode: 'upload', // 'upload' | 'url' | 'symbol'
+        photoData: '',       // compressed grayscale data URL
+        photoUrl: '',
+        photoSymbol: '🎆',
+        items: [
+          { name: 'กินหมูกระทะตอนตีหนึ่ง', price: '★★★★★' },
+          { name: 'นั่งรถไฟไปเขาใหญ่', price: '(´∀｀)♡' },
+          { name: 'คุยกันจนฟ้าสว่าง', price: 'x 99' },
+          { name: 'ร้องคาราโอเกะเพี้ยน', price: '♪(๑ᴖ◡ᴖ๑)♪' }
+        ],
+        closing: 'ขอบคุณที่อยู่ด้วยกันทั้งปีนะ\nปีหน้าไปทะเลกันสักที!',
+        scratch: 'ปีหน้าก็ฝากตัวด้วยนะ เพื่อนรัก',
+        barcode: 'คูปองเลี้ยงชานมไข่มุก 1 แก้ว'
+      };
+
+      let lastFocusedPriceIndex = 0;
+      let isPreviewFromCreator = false;
+      let soundEnabled = true;
+      let audioCtx = null;
+      let activeViewerData = null;
+      let isPrinting = false;
+      let scratchRevealed = false;
+
+      /* =====================================================================
+         DOM REFERENCES
+         ===================================================================== */
+      const $ = (id) => document.getElementById(id);
+
+      const creatorView = $('creator-view');
+      const viewerView = $('viewer-view');
+
+      const inpTitle = $('inp-title');
+      const inpTo = $('inp-to');
+      const inpFrom = $('inp-from');
+      const inpNo = $('inp-no');
+      const inpDate = $('inp-date');
+      const inpFile = $('inp-file');
+      const inpPhotoUrl = $('inp-photo-url');
+      const inpClosing = $('inp-closing');
+      const inpScratch = $('inp-scratch');
+      const inpBarcode = $('inp-barcode');
+
+      const uploadThumbBox = $('upload-thumb-box');
+      const urlThumbBox = $('url-thumb-box');
+      const dropzone = $('dropzone');
+      const symbolGrid = $('symbol-grid');
+      const itemsListEl = $('memory-items-list');
+
+      const shareReadyTitle = $('share-ready-title');
+      const shareSizeBadge = $('share-size-badge');
+      const shareUrlOutput = $('share-url-output');
+      const btnCopyLink = $('btn-copy-link');
+
+      const couponDialog = $('coupon-dialog');
+      const toastEl = $('toast');
+
+      /* =====================================================================
+         UTILITIES: ENCODING, YEARS, BARCODE, TOAST
+         ===================================================================== */
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getTargetNewYear(dateStr) {
+        const match = String(dateStr || '').match(/(20\d{2})/);
+        if (match) {
+          const yr = parseInt(match[1], 10);
+          // If December, celebration is for next year (e.g., 2026.12.20 -> 2027)
+          const monthMatch = String(dateStr).match(/20\d{2}[.\-/](\d{1,2})/);
+          if (monthMatch && parseInt(monthMatch[1], 10) >= 11) {
+            return yr + 1;
+          }
+          return yr;
+        }
+        return 2027;
+      }
+
+      function encodeStateToHash(dataObj) {
+        const compact = {
+          t: dataObj.title,
+          to: dataObj.to,
+          fr: dataObj.from,
+          no: dataObj.no,
+          dt: dataObj.date,
+          pm: dataObj.photoMode,
+          pi: dataObj.photoMode === 'upload' ? dataObj.photoData : (dataObj.photoMode === 'url' ? dataObj.photoUrl : ''),
+          ps: dataObj.photoMode === 'symbol' ? dataObj.photoSymbol : '',
+          it: dataObj.items.filter(i => i.name.trim() || i.price.trim()).map(i => [i.name, i.price]),
+          cl: dataObj.closing,
+          sc: dataObj.scratch,
+          bc: dataObj.barcode
+        };
+        const json = JSON.stringify(compact);
+        const bytes = new TextEncoder().encode(json);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodeHashToState(hashStr) {
+        const b64 = hashStr.replace(/-/g, '+').replace(/_/g, '/');
+        const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
+        const binary = atob(b64 + pad);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        const json = new TextDecoder().decode(bytes);
+        const c = JSON.parse(json);
+        return {
+          title: c.t || 'little moments',
+          to: c.to || 'เพื่อนรัก',
+          from: c.fr || 'ฉันเอง',
+          no: c.no || 'NO. 01127',
+          date: c.dt || '2026.12.20',
+          photoMode: c.pm || 'upload',
+          photoData: c.pm === 'upload' ? (c.pi || '') : '',
+          photoUrl: c.pm === 'url' ? (c.pi || '') : '',
+          photoSymbol: c.ps || '🎆',
+          items: Array.isArray(c.it) && c.it.length
+            ? c.it.map(pair => ({ name: pair[0] || '', price: pair[1] || '' }))
+            : [{ name: 'ความทรงจำดีๆ', price: '★★★★★' }],
+          closing: c.cl || '',
+          scratch: c.sc || 'สวัสดีปีใหม่นะ!',
+          barcode: c.bc || 'คูปองเลี้ยงชานม 1 แก้ว'
+        };
+      }
+
+      function renderBarcodeSVG(container, seedStr) {
+        let seed = 1337;
+        const s = String(seedStr || '01127');
+        for (let i = 0; i < s.length; i++) {
+          seed = ((seed << 5) - seed + s.charCodeAt(i)) | 0;
+        }
+        const bars = [];
+        let x = 0;
+        // Start guard bars
+        bars.push({ x: 0, w: 2 }, { x: 4, w: 1 });
+        x = 7;
+        for (let i = 0; i < 42; i++) {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          const w = (seed % 3 === 0) ? 3 : ((seed % 2 === 0) ? 2 : 1);
+          const gap = ((seed >>> 4) % 3 === 0) ? 3 : ((seed >>> 3) % 2 === 0 ? 2 : 1);
+          bars.push({ x, w });
+          x += w + gap;
+        }
+        // End guard bars
+        bars.push({ x, w: 1 }, { x: x + 3, w: 2 });
+        const totalW = x + 5;
+        const rects = bars.map(b => `<rect x="${b.x}" y="0" width="${b.w}" height="40" fill="#1F1A16"/>`).join('');
+        container.innerHTML = `<svg viewBox="0 0 ${totalW} 40" preserveAspectRatio="none" style="width:100%;height:100%;display:block;" aria-hidden="true">${rects}</svg>`;
+      }
+
+      /* =====================================================================
+         IMAGE COMPRESSION + THERMAL FILTER (240px MAX WIDTH)
+         ===================================================================== */
+      function processThermalImage(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('กรุณาเลือกไฟล์รูปภาพ');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 240;
+            const scale = Math.min(1, maxW / img.width);
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+
+            // Convert to thermal-style high-contrast monochrome with subtle Floyd-Steinberg feel
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const d = imgData.data;
+            for (let i = 0; i < d.length; i += 4) {
+              const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+              // High-contrast S-curve for thermal print warmth
+              const centered = (lum - 128) * 1.28 + 132;
+              const v = Math.max(24, Math.min(246, centered));
+              d[i] = v;
+              d[i + 1] = v;
+              d[i + 2] = v;
+            }
+            ctx.putImageData(imgData, 0, 0);
+
+            // Prefer compact JPEG for universal browser compatibility and small URL hash
+            let dataUrl = canvas.toDataURL('image/jpeg', 0.48);
+            if (dataUrl.length > 14000) {
+              dataUrl = canvas.toDataURL('image/jpeg', 0.34);
+            }
+            state.photoData = dataUrl;
+            updatePhotoPreviews();
+            updateLivePreview();
+            updateShareBox();
+            showToast('ปรับภาพเป็นสไตล์ Thermal Print แล้ว');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      /* =====================================================================
+         WEB AUDIO API — THERMAL PRINTER SOUND & CHIMES
+         ===================================================================== */
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playThermalPrinterSound(durationSec = 3.1) {
+        if (!soundEnabled) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+
+        // 1. Subtle mechanical paper-feed noise bursts ("ครืด... ครืด...")
+        const bufferSize = Math.floor(ctx.sampleRate * durationSec);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = (Math.random() * 2 - 1) * 0.5;
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const bandpass = ctx.createBiquadFilter();
+        bandpass.type = 'bandpass';
+        bandpass.frequency.setValueAtTime(1450, now);
+        bandpass.Q.setValueAtTime(1.8, now);
+
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(0.001, now);
+
+        // Stepped feed envelopes matching the receipt slide keyframes
+        const bursts = [
+          [0.02, 0.36],
+          [0.48, 0.88],
+          [1.02, 1.48],
+          [1.62, 2.08],
+          [2.20, 2.66],
+          [2.76, 3.05]
+        ];
+        bursts.forEach(([start, end]) => {
+          noiseGain.gain.linearRampToValueAtTime(0.055, now + start + 0.03);
+          noiseGain.gain.setValueAtTime(0.048, now + end - 0.03);
+          noiseGain.gain.linearRampToValueAtTime(0.006, now + end);
+        });
+        noiseGain.gain.linearRampToValueAtTime(0.0001, now + durationSec);
+
+        noise.connect(bandpass);
+        bandpass.connect(noiseGain);
+        noiseGain.connect(ctx.destination);
+        noise.start(now);
+        noise.stop(now + durationSec);
+
+        // 2. Stepper motor gentle hum
+        const osc = ctx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(140, now);
+
+        const oscFilter = ctx.createBiquadFilter();
+        oscFilter.type = 'lowpass';
+        oscFilter.frequency.setValueAtTime(420, now);
+
+        const oscGain = ctx.createGain();
+        oscGain.gain.setValueAtTime(0.001, now);
+        bursts.forEach(([start, end]) => {
+          oscGain.gain.linearRampToValueAtTime(0.035, now + start + 0.02);
+          oscGain.gain.setValueAtTime(0.03, now + end - 0.02);
+          oscGain.gain.linearRampToValueAtTime(0.002, now + end);
+        });
+        oscGain.gain.linearRampToValueAtTime(0.0001, now + durationSec);
+
+        osc.connect(oscFilter);
+        oscFilter.connect(oscGain);
+        oscGain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + durationSec);
+
+        // 3. Soft paper-tear / completion "ding"
+        const ding = ctx.createOscillator();
+        ding.type = 'sine';
+        ding.frequency.setValueAtTime(880, now + durationSec);
+        ding.frequency.exponentialRampToValueAtTime(1318.5, now + durationSec + 0.08);
+        const dingGain = ctx.createGain();
+        dingGain.gain.setValueAtTime(0.0001, now + durationSec);
+        dingGain.gain.linearRampToValueAtTime(0.045, now + durationSec + 0.02);
+        dingGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec + 0.35);
+        ding.connect(dingGain);
+        dingGain.connect(ctx.destination);
+        ding.start(now + durationSec);
+        ding.stop(now + durationSec + 0.36);
+      }
+
+      function playSoftChime() {
+        if (!soundEnabled) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.0001, now + idx * 0.06);
+          g.gain.linearRampToValueAtTime(0.04, now + idx * 0.06 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.32);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now + idx * 0.06);
+          osc.stop(now + idx * 0.06 + 0.34);
+        });
+      }
+
+      /* =====================================================================
+         CREATOR MODE RENDERING & EVENTS
+         ===================================================================== */
+      function renderSymbolGrid() {
+        symbolGrid.innerHTML = SYMBOLS.map(sym => `
+          <button type="button" class="symbol-btn ${state.photoSymbol === sym ? 'active' : ''}" data-sym="${sym}">${sym}</button>
+        `).join('');
+        symbolGrid.querySelectorAll('.symbol-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.photoSymbol = btn.dataset.sym;
+            renderSymbolGrid();
+            updateLivePreview();
+            updateShareBox();
+          });
+        });
+      }
+
+      function updatePhotoPreviews() {
+        // Upload thumb
+        if (state.photoData) {
+          uploadThumbBox.classList.remove('thermal-pattern');
+          uploadThumbBox.innerHTML = `
+            <img src="${state.photoData}" alt="ตัวอย่างรูปขาวดำ">
+            <button type="button" class="thumb-clear-btn" title="ลบรูป" aria-label="ลบรูป">×</button>
+          `;
+          uploadThumbBox.querySelector('.thumb-clear-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.photoData = '';
+            inpFile.value = '';
+            updatePhotoPreviews();
+            updateLivePreview();
+            updateShareBox();
+          });
+        } else {
+          uploadThumbBox.classList.add('thermal-pattern');
+          uploadThumbBox.innerHTML = '<span class="thermal-thumb-label">ตัวอย่างขาวดำ</span>';
+        }
+
+        // URL thumb
+        if (state.photoUrl.trim()) {
+          urlThumbBox.classList.remove('thermal-pattern');
+          urlThumbBox.innerHTML = `<img src="${escapeHtml(state.photoUrl.trim())}" alt="ตัวอย่างรูปขาวดำ" onerror="this.parentElement.classList.add('thermal-pattern');this.parentElement.innerHTML='<span class=thermal-thumb-label>โหลดรูปไม่ได้</span>'">`;
+        } else {
+          urlThumbBox.classList.add('thermal-pattern');
+          urlThumbBox.innerHTML = '<span class="thermal-thumb-label">ตัวอย่างขาวดำ</span>';
+        }
+      }
+
+      function renderItemsEditor() {
+        itemsListEl.innerHTML = state.items.map((item, idx) => `
+          <div class="memory-item-row" data-idx="${idx}">
+            <span class="item-index">${String(idx + 1).padStart(2, '0')}</span>
+            <input type="text" class="text-input item-name-inp" value="${escapeHtml(item.name)}" placeholder="เช่น กินข้าวด้วยกัน" maxlength="60">
+            <input type="text" class="text-input mono item-price-inp" value="${escapeHtml(item.price)}" placeholder="★★★★★ หรือ x 99" maxlength="24">
+            <button type="button" class="remove-item-btn" title="ลบรายการ" aria-label="ลบรายการ">×</button>
+          </div>
+        `).join('');
+
+        itemsListEl.querySelectorAll('.memory-item-row').forEach((row) => {
+          const idx = parseInt(row.dataset.idx, 10);
+          const nameInp = row.querySelector('.item-name-inp');
+          const priceInp = row.querySelector('.item-price-inp');
+          const delBtn = row.querySelector('.remove-item-btn');
+
+          nameInp.addEventListener('input', () => {
+            state.items[idx].name = nameInp.value;
+            updateLivePreview();
+            updateShareBox();
+          });
+
+          priceInp.addEventListener('focus', () => {
+            lastFocusedPriceIndex = idx;
+          });
+
+          priceInp.addEventListener('input', () => {
+            state.items[idx].price = priceInp.value;
+            updateLivePreview();
+            updateShareBox();
+          });
+
+          delBtn.addEventListener('click', () => {
+            if (state.items.length <= 1) {
+              state.items[0] = { name: '', price: '' };
+            } else {
+              state.items.splice(idx, 1);
+            }
+            if (lastFocusedPriceIndex >= state.items.length) {
+              lastFocusedPriceIndex = state.items.length - 1;
+            }
+            renderItemsEditor();
+            updateLivePreview();
+            updateShareBox();
+          });
+        });
+      }
+
+      function updateLivePreview() {
+        $('prev-no').textContent = state.no || 'NO. 01127';
+        $('prev-date').textContent = state.date || '2026.12.20';
+        $('prev-to-from').textContent = `TO ${state.to || '—'} · FROM ${state.from || '—'}`;
+
+        const photoWrap = $('prev-photo-wrap');
+        if (state.photoMode === 'upload' && state.photoData) {
+          photoWrap.classList.remove('thermal-pattern');
+          photoWrap.innerHTML = `<img src="${state.photoData}" alt="">`;
+        } else if (state.photoMode === 'url' && state.photoUrl.trim()) {
+          photoWrap.classList.remove('thermal-pattern');
+          photoWrap.innerHTML = `<img src="${escapeHtml(state.photoUrl.trim())}" alt="">`;
+        } else if (state.photoMode === 'symbol') {
+          photoWrap.classList.remove('thermal-pattern');
+          photoWrap.innerHTML = `<div class="mini-symbol-box"><span class="mini-symbol-glyph">${escapeHtml(state.photoSymbol)}</span></div>`;
+        } else {
+          photoWrap.classList.add('thermal-pattern');
+          photoWrap.innerHTML = '';
+        }
+
+        const prevItems = $('prev-items');
+        const validItems = state.items.filter(i => i.name.trim() || i.price.trim());
+        prevItems.innerHTML = validItems.slice(0, 6).map((item, idx) => `
+          <div class="mini-item-row">
+            <div class="mini-item-left">
+              <span class="mini-item-idx">${String(idx + 1).padStart(2, '0')}</span>
+              <span class="mini-item-name">${escapeHtml(item.name || '—')}</span>
+            </div>
+            <span class="mini-item-price">${escapeHtml(item.price || '')}</span>
+          </div>
+        `).join('');
+
+        renderBarcodeSVG($('prev-barcode'), state.no + state.to);
+      }
+
+      function buildShareUrl() {
+        const encoded = encodeStateToHash(state);
+        const base = window.location.href.split('#')[0];
+        return `${base}#data=${encoded}`;
+      }
+
+      function updateShareBox() {
+        const url = buildShareUrl();
+        const kb = (new Blob([url]).size / 1024).toFixed(1);
+        shareReadyTitle.textContent = `ลิงก์ของ ${state.to.trim() || 'เพื่อน'} พร้อมส่ง`;
+        shareSizeBadge.textContent = `${kb} KB`;
+        shareSizeBadge.classList.toggle('warn', parseFloat(kb) > 12);
+        shareUrlOutput.value = url;
+      }
+
+      function initCreatorEvents() {
+        // Basic text inputs
+        const bindInput = (el, key) => {
+          el.addEventListener('input', () => {
+            state[key] = el.value;
+            updateLivePreview();
+            updateShareBox();
+          });
+        };
+        bindInput(inpTitle, 'title');
+        bindInput(inpTo, 'to');
+        bindInput(inpFrom, 'from');
+        bindInput(inpNo, 'no');
+        bindInput(inpDate, 'date');
+        bindInput(inpClosing, 'closing');
+        bindInput(inpScratch, 'scratch');
+        bindInput(inpBarcode, 'barcode');
+
+        inpPhotoUrl.addEventListener('input', () => {
+          state.photoUrl = inpPhotoUrl.value;
+          updatePhotoPreviews();
+          updateLivePreview();
+          updateShareBox();
+        });
+
+        // Photo mode tabs
+        document.querySelectorAll('.photo-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            document.querySelectorAll('.photo-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            state.photoMode = tab.dataset.photoMode;
+            $('photo-panel-upload').classList.toggle('hidden', state.photoMode !== 'upload');
+            $('photo-panel-url').classList.toggle('hidden', state.photoMode !== 'url');
+            $('photo-panel-symbol').classList.toggle('hidden', state.photoMode !== 'symbol');
+            updateLivePreview();
+            updateShareBox();
+          });
+        });
+
+        // File upload & drag/drop
+        inpFile.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            processThermalImage(e.target.files[0]);
+          }
+        });
+
+        ['dragenter', 'dragover'].forEach(evt => {
+          dropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            dropzone.classList.add('dragover');
+          });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+          dropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+          });
+        });
+        dropzone.addEventListener('drop', (e) => {
+          const file = e.dataTransfer?.files?.[0];
+          if (file) processThermalImage(file);
+        });
+
+        // Add memory item
+        $('btn-add-item').addEventListener('click', () => {
+          if (state.items.length >= 15) {
+            showToast('เพิ่มได้สูงสุด 15 รายการ');
+            return;
+          }
+          state.items.push({ name: '', price: '' });
+          lastFocusedPriceIndex = state.items.length - 1;
+          renderItemsEditor();
+          updateLivePreview();
+          updateShareBox();
+          const rows = itemsListEl.querySelectorAll('.item-name-inp');
+          rows[rows.length - 1]?.focus();
+        });
+
+        // Quick insert kaomoji chips
+        document.querySelectorAll('.quick-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const val = chip.dataset.insert;
+            const idx = Math.min(lastFocusedPriceIndex, state.items.length - 1);
+            if (idx >= 0) {
+              state.items[idx].price = val;
+              renderItemsEditor();
+              updateLivePreview();
+              updateShareBox();
+            }
+          });
+        });
+
+        // Generate link CTA
+        $('btn-generate-link').addEventListener('click', () => {
+          updateShareBox();
+          shareUrlOutput.focus();
+          shareUrlOutput.select();
+          copyShareUrl();
+        });
+
+        // Copy button
+        btnCopyLink.addEventListener('click', copyShareUrl);
+
+        // Preview as viewer
+        $('btn-preview-viewer').addEventListener('click', () => {
+          isPreviewFromCreator = true;
+          openViewerMode(JSON.parse(JSON.stringify(state)));
+        });
+      }
+
+      async function copyShareUrl() {
+        const url = shareUrlOutput.value;
+        try {
+          await navigator.clipboard.writeText(url);
+        } catch {
+          shareUrlOutput.select();
+          document.execCommand('copy');
+        }
+        btnCopyLink.textContent = 'คัดลอกแล้ว ✓';
+        btnCopyLink.classList.add('copied');
+        showToast('คัดลอกลิงก์เรียบร้อย พร้อมส่งให้เพื่อน!');
+        clearTimeout(copyShareUrl._t);
+        copyShareUrl._t = setTimeout(() => {
+          btnCopyLink.textContent = 'คัดลอก';
+          btnCopyLink.classList.remove('copied');
+        }, 1800);
+      }
+
+      /* =====================================================================
+         VIEWER MODE: RENDERING, PRINTING ANIMATION, SCRATCH CARD, COUPON, PNG
+         ===================================================================== */
+      function openViewerMode(data) {
+        activeViewerData = data;
+        creatorView.classList.add('hidden');
+        viewerView.classList.remove('hidden', 'is-printing', 'is-printed');
+        $('btn-back-creator').classList.toggle('hidden', !isPreviewFromCreator);
+
+        const targetYear = getTargetNewYear(data.date);
+        const shortYear = `'${String(targetYear).slice(-2)}`;
+
+        $('view-top-to').textContent = data.to || 'คุณ';
+        $('view-lightbox-title').textContent = data.title || 'little moments';
+        $('view-lightbox-year').textContent = `·  ${targetYear}  ·`;
+        $('view-lightbox-short-year').textContent = shortYear;
+
+        $('view-screen-to').textContent = data.to || 'คุณ';
+        $('view-screen-from').textContent = `จาก ${data.from || 'เพื่อน'} · 1 ใบเสร็จ`;
+
+        // Populate receipt content
+        $('rcpt-year-stars').textContent = `★  ${targetYear}  ★`;
+        $('rcpt-no').textContent = data.no || 'NO. 01127';
+        $('rcpt-date').textContent = data.date || '2026.12.20';
+        $('rcpt-to').textContent = data.to || '—';
+        $('rcpt-from').textContent = data.from || '—';
+
+        const photoFrame = $('rcpt-photo-frame');
+        if (data.photoMode === 'upload' && data.photoData) {
+          photoFrame.classList.remove('hidden', 'thermal-pattern');
+          photoFrame.innerHTML = `<img src="${data.photoData}" alt="ภาพความทรงจำ">`;
+        } else if (data.photoMode === 'url' && data.photoUrl.trim()) {
+          photoFrame.classList.remove('hidden', 'thermal-pattern');
+          photoFrame.innerHTML = `<img src="${escapeHtml(data.photoUrl.trim())}" crossorigin="anonymous" alt="ภาพความทรงจำ">`;
+        } else if (data.photoMode === 'symbol' && data.photoSymbol) {
+          photoFrame.classList.remove('hidden', 'thermal-pattern');
+          photoFrame.innerHTML = `
+            <div class="rcpt-symbol-display">
+              <div class="rcpt-symbol-emoji">${escapeHtml(data.photoSymbol)}</div>
+              <div class="rcpt-symbol-cap">MEMORY SNAPSHOT</div>
+            </div>
+          `;
+        } else {
+          // If no photo provided, hide cleanly in viewer unless user wants blank?
+          // Wait: in Image 4 there's a lovely placeholder when empty, or hide cleanly if none?
+          // Let's keep it clean: if user uploaded nothing, show subtle thermal pattern placeholder ONLY if previewing default sample? Better: hide cleanly if truly empty so optional works great, OR show subtle thermal pattern. Actually prompt says "รูปถ่ายขาว-ดำสไตล์ Thermal Print (ถ้ามี)", so hiding when none is super clean!
+          photoFrame.classList.add('hidden');
+          photoFrame.innerHTML = '';
+        }
+
+        const validItems = (data.items || []).filter(i => i.name.trim() || i.price.trim());
+        $('rcpt-items-list').innerHTML = validItems.map((item, idx) => `
+          <div class="rcpt-item-row">
+            <div class="rcpt-item-left">
+              <span class="rcpt-item-qty">${String(idx + 1).padStart(2, '0')}</span>
+              <span class="rcpt-item-title">${escapeHtml(item.name || '—')}</span>
+            </div>
+            <span class="rcpt-item-price">${escapeHtml(item.price || '')}</span>
+          </div>
+        `).join('');
+
+        $('rcpt-total-count').textContent = String(validItems.length).padStart(2, '0');
+        $('rcpt-closing-msg').textContent = data.closing || '';
+        $('rcpt-closing-msg').classList.toggle('hidden', !(data.closing || '').trim());
+
+        $('rcpt-scratch-secret').textContent = data.scratch || 'สวัสดีปีใหม่นะ!';
+        renderBarcodeSVG($('rcpt-barcode-bars'), (data.no || '') + (data.to || ''));
+        const digits = String(data.no || '01127').replace(/\D/g, '') || '01127';
+        $('rcpt-barcode-num').textContent = `${targetYear} ${digits} 999`;
+
+        // Coupon modal data
+        $('coupon-no').textContent = data.no || 'NO. 01127';
+        $('coupon-from').textContent = `ข้อความลับจาก ${data.from || 'เพื่อน'}`;
+        $('coupon-message').textContent = data.barcode || 'คูปองเลี้ยงชานมไข่มุก 1 แก้ว';
+        $('coupon-expiry').textContent = `ใช้ได้ถึง 31.01.${targetYear}`;
+
+        // Reset slider & progress
+        isPrinting = false;
+        const slider = $('receipt-slider');
+        slider.classList.remove('printing-anim', 'printed-final');
+        $('view-progress-fill').style.width = '0%';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function startPrintingSequence() {
+        if (isPrinting || viewerView.classList.contains('is-printed')) return;
+        isPrinting = true;
+
+        viewerView.classList.add('is-printing');
+        $('view-status-text').textContent = 'กำลังปริ้นใบเสร็จ...';
+
+        const progressFill = $('view-progress-fill');
+        progressFill.style.width = '6%';
+
+        const slider = $('receipt-slider');
+        slider.classList.remove('printing-anim', 'printed-final');
+        void slider.offsetWidth; // trigger reflow
+        slider.classList.add('printing-anim');
+
+        // Audio
+        playThermalPrinterSound(3.15);
+
+        // Step progress bar smoothly during 3.2s print
+        const startTime = performance.now();
+        const duration = 3200;
+        function tickProgress(now) {
+          const pct = Math.min(100, ((now - startTime) / duration) * 100);
+          progressFill.style.width = `${pct.toFixed(1)}%`;
+          if (pct < 100 && isPrinting) {
+            requestAnimationFrame(tickProgress);
+          }
+        }
+        requestAnimationFrame(tickProgress);
+
+        // Finish print
+        clearTimeout(startPrintingSequence._t);
+        startPrintingSequence._t = setTimeout(() => {
+          isPrinting = false;
+          viewerView.classList.remove('is-printing');
+          viewerView.classList.add('is-printed');
+          slider.classList.remove('printing-anim');
+          slider.classList.add('printed-final');
+          $('view-status-text').textContent = 'ปริ้นเสร็จแล้ว รับใบเสร็จได้เลย';
+          progressFill.style.width = '100%';
+          initScratchCanvas();
+        }, duration);
+      }
+
+      /* =====================================================================
+         SCRATCH CARD CANVAS (45% AUTO-REVEAL)
+         ===================================================================== */
+      function initScratchCanvas() {
+        const canvas = $('scratch-canvas');
+        const box = $('scratch-box');
+        scratchRevealed = false;
+        canvas.classList.remove('revealed');
+
+        const rect = box.getBoundingClientRect();
+        const w = Math.max(180, Math.round(rect.width));
+        const h = Math.max(64, Math.round(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.scale(dpr, dpr);
+
+        // Draw silver metallic diagonal-stripe coating
+        ctx.fillStyle = '#C9C9C6';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = '#BEBEBA';
+        ctx.lineWidth = 6;
+        for (let x = -h; x < w + h; x += 14) {
+          ctx.beginPath();
+          ctx.moveTo(x, h);
+          ctx.lineTo(x + h, 0);
+          ctx.stroke();
+        }
+
+        // Subtle metallic sheen
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, 'rgba(255,255,255,0.22)');
+        grad.addColorStop(0.5, 'rgba(255,255,255,0.02)');
+        grad.addColorStop(1, 'rgba(0,0,0,0.06)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle SCRATCH text on foil
+        ctx.fillStyle = 'rgba(72, 68, 64, 0.45)';
+        ctx.font = '500 11px "IBM Plex Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('SCRATCH HERE', w / 2, h / 2);
+
+        let drawing = false;
+        let lastPt = null;
+        let strokeCount = 0;
+
+        function getPt(e) {
+          const r = canvas.getBoundingClientRect();
+          return {
+            x: ((e.clientX - r.left) / r.width) * w,
+            y: ((e.clientY - r.top) / r.height) * h
+          };
+        }
+
+        function scratchAt(pt) {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 24;
+
+          ctx.beginPath();
+          if (lastPt) {
+            ctx.moveTo(lastPt.x, lastPt.y);
+            ctx.lineTo(pt.x, pt.y);
+            ctx.stroke();
+          } else {
+            ctx.arc(pt.x, pt.y, 12, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          lastPt = pt;
+        }
+
+        function checkProgress() {
+          if (scratchRevealed) return;
+          const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          let cleared = 0;
+          const step = 16; // sample every 4th pixel for speed
+          let total = 0;
+          for (let i = 3; i < pixels.length; i += step) {
+            total++;
+            if (pixels[i] < 128) cleared++;
+          }
+          if (total > 0 && (cleared / total) >= 0.45) {
+            scratchRevealed = true;
+            canvas.classList.add('revealed');
+            playSoftChime();
+          }
+        }
+
+        // Replace listeners cleanly via cloning or property handlers
+        canvas.onpointerdown = (e) => {
+          if (scratchRevealed) return;
+          e.preventDefault();
+          canvas.setPointerCapture(e.pointerId);
+          drawing = true;
+          lastPt = null;
+          scratchAt(getPt(e));
+        };
+
+        canvas.onpointermove = (e) => {
+          if (!drawing || scratchRevealed) return;
+          e.preventDefault();
+          scratchAt(getPt(e));
+          strokeCount++;
+          if (strokeCount % 6 === 0) checkProgress();
+        };
+
+        const endScratch = (e) => {
+          if (!drawing) return;
+          drawing = false;
+          lastPt = null;
+          checkProgress();
+          if (canvas.hasPointerCapture?.(e.pointerId)) {
+            canvas.releasePointerCapture(e.pointerId);
+          }
+        };
+
+        canvas.onpointerup = endScratch;
+        canvas.onpointercancel = endScratch;
+      }
+
+      /* =====================================================================
+         SAVE RECEIPT AS PNG (html2canvas)
+         ===================================================================== */
+      async function saveReceiptAsPng() {
+        const btn = $('btn-save-png');
+        const label = btn.querySelector('span');
+        if (typeof window.html2canvas !== 'function') {
+          showToast('ไม่สามารถโหลดตัวบันทึกรูปได้ กรุณาตรวจสอบอินเทอร์เน็ต');
+          return;
+        }
+        btn.disabled = true;
+        label.textContent = 'กำลังสร้างไฟล์ภาพ...';
+        try {
+          const target = $('receipt-paper');
+          const canvas = await window.html2canvas(target, {
+            scale: 2.5,
+            backgroundColor: '#FAF9F5',
+            useCORS: true,
+            logging: false
+          });
+          const link = document.createElement('a');
+          const safeTo = (activeViewerData?.to || 'memory').replace(/[^\w\u0E00-\u0E7F-]/g, '_');
+          link.download = `memory-receipt-${safeTo}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          showToast('บันทึกรูปใบเสร็จเรียบร้อย!');
+        } catch (err) {
+          console.error(err);
+          showToast('บันทึกรูปไม่สำเร็จ (หากใช้ลิงก์รูปภายนอก อาจติดสิทธิ์ CORS)');
+        } finally {
+          btn.disabled = false;
+          label.textContent = 'บันทึกรูปใบเสร็จ (PNG)';
+        }
+      }
+
+      /* =====================================================================
+         VIEWER EVENTS & ROUTING
+         ===================================================================== */
+      function initViewerEvents() {
+        const screen = $('booth-screen');
+        const tapBtn = $('btn-tap-print');
+
+        tapBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          startPrintingSequence();
+        });
+        screen.addEventListener('click', () => {
+          startPrintingSequence();
+        });
+        screen.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            startPrintingSequence();
+          }
+        });
+
+        // Sound toggle
+        $('btn-sound-toggle').addEventListener('click', () => {
+          soundEnabled = !soundEnabled;
+          $('btn-sound-toggle').classList.toggle('muted', !soundEnabled);
+          $('icon-sound-on').classList.toggle('hidden', !soundEnabled);
+          $('icon-sound-off').classList.toggle('hidden', soundEnabled);
+          showToast(soundEnabled ? 'เปิดเสียงเครื่องปริ้นแล้ว' : 'ปิดเสียงแล้ว');
+        });
+
+        // Barcode Easter Egg -> Open Secret Coupon Modal
+        $('btn-barcode-secret').addEventListener('click', () => {
+          playSoftChime();
+          if (typeof couponDialog.showModal === 'function') {
+            couponDialog.showModal();
+          } else {
+            couponDialog.setAttribute('open', '');
+          }
+        });
+
+        $('btn-close-coupon').addEventListener('click', () => {
+          couponDialog.close();
+        });
+
+        // Backdrop click fallback for browsers without closedby="any"
+        couponDialog.addEventListener('click', (e) => {
+          if (e.target === couponDialog) {
+            couponDialog.close();
+          }
+        });
+
+        // Save PNG
+        $('btn-save-png').addEventListener('click', saveReceiptAsPng);
+
+        // Reprint
+        $('btn-reprint').addEventListener('click', () => {
+          if (activeViewerData) {
+            openViewerMode(activeViewerData);
+            setTimeout(() => startPrintingSequence(), 120);
+          }
+        });
+
+        // Create your own
+        $('btn-make-own').addEventListener('click', () => {
+          isPreviewFromCreator = false;
+          if (window.location.hash) {
+            history.pushState(null, '', window.location.href.split('#')[0]);
+          }
+          viewerView.classList.add('hidden');
+          creatorView.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Back to editor (preview mode)
+        $('btn-back-creator').addEventListener('click', () => {
+          isPreviewFromCreator = false;
+          viewerView.classList.add('hidden');
+          creatorView.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      function routeFromHash() {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#data=')) {
+          try {
+            const decoded = decodeHashToState(hash.slice(6));
+            isPreviewFromCreator = false;
+            openViewerMode(decoded);
+            return;
+          } catch (e) {
+            console.error('Invalid #data hash:', e);
+            showToast('ลิงก์ไม่ถูกต้อง กำลังเปิดหน้าสร้างใบเสร็จ');
+          }
+        }
+        viewerView.classList.add('hidden');
+        creatorView.classList.remove('hidden');
+      }
+
+      /* =====================================================================
+         BOOT
+         ===================================================================== */
+      renderSymbolGrid();
+      renderItemsEditor();
+      updatePhotoPreviews();
+      updateLivePreview();
+      updateShareBox();
+      initCreatorEvents();
+      initViewerEvents();
+      routeFromHash();
+      window.addEventListener('hashchange', routeFromHash);
+    })();
+  </script>
+</body>
+</html>
